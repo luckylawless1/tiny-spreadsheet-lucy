@@ -10,7 +10,7 @@ const B=v=>typeof v=='boolean'?v:v?.e?v:v==null?!1:typeof v=='number'?v!==0:(v=v
 const R=(a,b)=>{a??=D(b);b??=D(a);const x=K(a),y=K(b);if(x!=y)return x<y?-1:1;if(x==1)a=a.toLowerCase(),b=b.toLowerCase();return(a>b)-(a<b);};
 const Q=x=>isFinite(x)?x:NM;
 const J=(a,l,h)=>a.length<l|a.length>h;
-const TOK=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d\d?(?::\$?[A-Z]\$?[1-9]\d\d?)?)(?![\w.(])|([A-Za-z_][\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
+const TOK=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d?\d?(?::\$?[A-Z]\$?[1-9]\d?\d?)?)(?![\w.(])|([A-Za-z_][\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 const at=s=>[s.charCodeAt(0)-64,+s.slice(1)];
 function parse(src){
 const ts=[];let i=0;
@@ -80,7 +80,7 @@ function bin(o,x,y){
 if(o=='&'){const s=S(x),t=S(y);return s?.e?s:t?.e?t:s+t;}
 if('=<>'.includes(o[0])){if(x?.e||y?.e)return x?.e?x:y;const r=R(x,y);return o.includes(r<0?'<':r>0?'>':'=')||o=='<>'&&r!=0;}
 const u=N(x),w=N(y);if(u?.e)return u;if(w?.e)return w;
-return o=='/'&&w==0?DV:Q(o=='+'?u+w:o=='-'?u-w:o=='*'?u*w:u/w);
+if(o!='^')return o=='/'&&w==0?DV:Q(o=='+'?u+w:o=='-'?u-w:o=='*'?u*w:u/w);
 if(u==0)return w==0?NM:w<0?DV:0;
 const p=u**w;
 return p!=p?NM:Q(p);
